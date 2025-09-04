@@ -1,4 +1,5 @@
 import 'package:apsaratalent_mobile/shared/extensions/text_extensions.dart';
+import 'package:apsaratalent_mobile/shared/widgets/custom_button_widget.dart';
 import 'package:apsaratalent_mobile/shared/widgets/custom_input_wideth.dart';
 import 'package:apsaratalent_mobile/shared/widgets/custom_logo_widget.dart';
 import 'package:auto_route/auto_route.dart';
@@ -21,21 +22,24 @@ class ResetPasswordScreen extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomLogoWidget(withoutTitle: true),
-                  SizedBox(height: 5),
-                  Text(
-                    'Reset Password',
-                    style: context.headlineMedium.bold,
-                  ),
-                  SizedBox(height: 5),
-                  Text(
-                    'Create a strong password to keep your account safe.',
-                    style: context.titleSmall.secondary,
-                  ),
-                ],
+              SizedBox(
+                width: double.infinity,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomLogoWidget(withoutTitle: true),
+                    SizedBox(height: 5),
+                    Text(
+                      'Reset Password',
+                      style: context.headlineMedium.bold,
+                    ),
+                    SizedBox(height: 5),
+                    Text(
+                      'Create a strong password to keep your account safe.',
+                      style: context.titleSmall.secondary,
+                    ),
+                  ],
+                ),
               ),
               SizedBox(height: 20),
               Column(
@@ -57,7 +61,29 @@ class ResetPasswordScreen extends ConsumerWidget {
                     isPassword: true,
                   ),
                 ],
-              )
+              ),
+              SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: CustomButtonWidget(
+                      text: 'Back',
+                      icon: Icon(LucideIcons.arrowLeft),
+                      iconPosition: IconPosition.before,
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: CustomButtonWidget(
+                      text: 'Continue',
+                      icon: Icon(LucideIcons.arrowRight),
+                      iconPosition: IconPosition.after,
+                      onPressed: () {},
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
